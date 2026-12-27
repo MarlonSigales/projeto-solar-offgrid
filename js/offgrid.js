@@ -1570,9 +1570,17 @@ function pt(s) {
   s = String(s ?? "").replace(/≤/g, "<=").replace(/≥/g, ">=").replace(/Δ/g, "d").replace(/√/g, "raiz").replace(/Ω/g, "ohm").replace(/≈/g, "~").replace(/η/g, "eta").replace(/β/g, "beta").replace(/φ/g, "phi").replace(/→/g, "->").replace(/←/g, "<-").replace(/−/g, "-").replace(/·/g, "·").replace(/×/g, "x").replace(/₀/g, "0").replace(/²/g, "²").replace(/ /g, " ");
   let o = ""; for (const ch of s) { const c = ch.codePointAt(0); o += (c < 256 || WIN.has(ch)) ? ch : "?"; } return o;
 }
+// biblioteca de PDF e logotipos: entram ao gerar o PDF ou, sem pressa, depois de a tela abrir (a página abre bem mais leve)
+let LIBS_PDF=null;
+function carregarLibsPDF(){
+  if(!LIBS_PDF){LIBS_PDF=(async()=>{for(const src of ["js/vendor/pdf-lib.min.js","js/logos.js"])await new Promise((ok,falha)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{s.remove();falha(new Error(src));};document.head.appendChild(s);});})();
+    LIBS_PDF.catch(()=>{LIBS_PDF=null;});}
+  return LIBS_PDF;}
+window.addEventListener("load",()=>{if(!(navigator.connection&&navigator.connection.saveData))setTimeout(()=>carregarLibsPDF().catch(()=>{}),3000);});
 async function gerarPDF() {
   const prog = $("#pdfProg"), msg = $("#pdfMsg"); const P_ = v => { if (prog) prog.style.width = v + "%"; };
   try {
+    if (!window.PDFLib) { try { await carregarLibsPDF(); } catch (e) { throw new Error("não consegui carregar a biblioteca de PDF (sem internet?). Tente de novo."); } }
     const { PDFDocument, StandardFonts, rgb, degrees } = PDFLib;
     const doc = await PDFDocument.create(); doc.setTitle("Sistema fotovoltaico off-grid — " + (S.id.obra || "")); doc.setAuthor(S.id.rt || ""); doc.setCreator("UFPel – módulo off-grid");
     const F = await doc.embedFont(StandardFonts.Helvetica), FB = await doc.embedFont(StandardFonts.HelveticaBold), FM = await doc.embedFont(StandardFonts.Courier);
