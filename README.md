@@ -409,4 +409,4 @@ Enquanto isso, a consulta manual (colar a tabela) continua funcionando.
 
 ---
 
-Responsáveis: Marlon Soares Sigales, Ádamo de Souza Araújo e Ricardo Scherer Pohndorf — Laboratório de Instrumentação Agrícola, Engenharia Agrícola, CEng/UFPel. Uso conforme o arquivo [LICENSE](LICENSE).
+Responsáveis: Marlon Soares Sigales, Ádamo de Sousa Araújo e Ricardo Scherer Pohndorf — Laboratório de Instrumentação Agrícola, Engenharia Agrícola, CEng/UFPel. Uso conforme o arquivo [LICENSE](LICENSE).

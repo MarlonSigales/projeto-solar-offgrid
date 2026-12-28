@@ -88,7 +88,7 @@ function moPadrao() {
 function novo() {
   return {
     formato: FORMATO, versao: VERSAO,
-    id: { cliente: "", obra: "", local: "", municipio: "", rt: "", crea: "", data: new Date().toISOString().slice(0, 10) },
+    id: { cliente: "", obra: "", local: "", municipio: "", rt: "", crea: "", data: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) },
     local: { lat: "", lon: "", fonte: "", estacao: "", municipio: "", dist: "", rows: [], sel: 3, consultado: "", obs: "" },
     temp: { tmin: 0, tmax: 35 },
     cargas: [],
@@ -115,7 +115,7 @@ function novo() {
 function exemplo() {
   const s = novo();
   s.exemplo = true;
-  s.id = { cliente: "Sítio Exemplo (dados fictícios)", obra: "Sistema off-grid para ordenha e resfriamento de leite", local: "Colônia, interior", municipio: "Pelotas/RS", rt: "Turma 2026.2", crea: "", data: new Date().toISOString().slice(0, 10) };
+  s.id = { cliente: "Sítio Exemplo (dados fictícios)", obra: "Sistema off-grid para ordenha e resfriamento de leite", local: "Colônia, interior", municipio: "Pelotas/RS", rt: "Turma 2026.2", crea: "", data: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
   s.local.lat = -31.6; s.local.lon = -52.45;
   s.local.fonte = "Exemplo de aula (irradiação horizontal ilustrativa; planos inclinados calculados pela ferramenta)";
   s.local.estacao = "Exemplo – região de Pelotas"; s.local.municipio = "Pelotas, RS"; s.local.dist = "—";
@@ -161,7 +161,7 @@ const CASA_CONTAS = [225, 204, 225, 175, 181, 175, 181, 181, 175, 181, 175, 225]
 function exemploCasa(entrada) {
   const s = novo();
   s.exemplo = true; s.iniciado = true;
-  s.id = { cliente: "Casa Exemplo (dados fictícios)", obra: entrada === "conta" ? "Casa rural isolada — consumo pelas 12 contas de energia do ano" : entrada === "gerador" ? "Casa rural isolada — eletrodomésticos + chuveiro elétrico com gerador e ATS" : "Casa rural isolada — consumo pela lista de eletrodomésticos", local: "Interior, sem rede", municipio: "Pelotas/RS", rt: "Turma 2026.2", crea: "", data: new Date().toISOString().slice(0, 10) };
+  s.id = { cliente: "Casa Exemplo (dados fictícios)", obra: entrada === "conta" ? "Casa rural isolada — consumo pelas 12 contas de energia do ano" : entrada === "gerador" ? "Casa rural isolada — eletrodomésticos + chuveiro elétrico com gerador e ATS" : "Casa rural isolada — consumo pela lista de eletrodomésticos", local: "Interior, sem rede", municipio: "Pelotas/RS", rt: "Turma 2026.2", crea: "", data: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10) };
   s.local.lat = -31.6; s.local.lon = -52.45;
   s.local.fonte = "Exemplo de aula (irradiação horizontal ilustrativa; planos inclinados calculados pela ferramenta)";
   s.local.estacao = "Exemplo – região de Pelotas"; s.local.municipio = "Pelotas, RS"; s.local.dist = "—";
